@@ -742,9 +742,9 @@ export default {
             created: '邀请码生成成功，可以分享给好友了'
         },
         share: {
-            wechat: '微信',
-            qq: 'QQ',
-            twitter: 'Twitter',
+            facebook: 'Facebook',
+            tiktok: 'TikTok',
+            zalo: 'Zalo',
             telegram: 'Telegram',
             noLinkAvailable: '无可用邀请链接',
             scanTitle: '使用微信扫描分享',

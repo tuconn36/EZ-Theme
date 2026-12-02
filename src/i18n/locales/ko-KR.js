@@ -738,9 +738,9 @@ export default {
       created: '초대 코드 생성 성공, 친구와 공유하세요'
     },
     share: {
-      wechat: 'WeChat',
-      qq: 'QQ',
-      twitter: 'Twitter',
+      facebook: 'Facebook',
+      tiktok: 'TikTok',
+      zalo: 'Zalo',
       telegram: 'Telegram',
       noLinkAvailable: '사용 가능한 초대 링크 없음',
       scanTitle: 'WeChat으로 스캔하여 공유',

@@ -736,9 +736,9 @@ export default {
       created: '邀請碼產生成功，可分享給好友'
     },
     share: {
-      wechat: '微信',
-      qq: 'QQ',
-      twitter: 'Twitter',
+      facebook: 'Facebook',
+      tiktok: 'TikTok',
+      zalo: 'Zalo',
       telegram: 'Telegram',
       noLinkAvailable: '無可用邀請連結',
       scanTitle: '使用微信掃描分享',

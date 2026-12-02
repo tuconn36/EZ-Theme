@@ -737,9 +737,9 @@ export default {
       created: 'Код приглашения создан, поделитесь с друзьями'
     },
     share: {
-      wechat: 'WeChat',
-      qq: 'QQ',
-      twitter: 'Twitter',
+      facebook: 'Facebook',
+      tiktok: 'TikTok',
+      zalo: 'Zalo',
       telegram: 'Telegram',
       noLinkAvailable: 'Нет доступной ссылки приглашения',
       scanTitle: 'Сканируйте в WeChat для шаринга',

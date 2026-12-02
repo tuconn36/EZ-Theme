@@ -737,9 +737,9 @@ export default {
       created: 'کد دعوت ایجاد شد، با دوستان اشتراک گذاری کنید'
     },
     share: {
-      wechat: 'WeChat',
-      qq: 'QQ',
-      twitter: 'Twitter',
+      facebook: 'Facebook',
+      tiktok: 'TikTok',
+      zalo: 'Zalo',
       telegram: 'Telegram',
       noLinkAvailable: 'لینک دعوتی موجود نیست',
       scanTitle: 'با WeChat اسکن کنید',

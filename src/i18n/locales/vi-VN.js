@@ -256,7 +256,7 @@ export default {
         orders: 'Đơn hàng',
         nodes: 'Nút',
         traffic: 'Lưu lượng',
-        wallet: 'Ví',
+        wallet: 'Nạp tiền',
         profile: 'Hồ sơ',
         more: 'Thêm',
         commission: 'Hoa hồng',
@@ -737,9 +737,9 @@ export default {
             created: 'Tạo mã mời thành công, có thể chia sẻ với bạn bè rồi'
         },
         share: {
-            wechat: 'WeChat',
-            qq: 'QQ',
-            twitter: 'Twitter',
+            facebook: 'Facebook',
+            tiktok: 'TikTok',
+            zalo: 'Zalo',
             telegram: 'Telegram',
             noLinkAvailable: 'Không có liên kết mời khả dụng',
             scanTitle: 'Sử dụng WeChat để quét chia sẻ',

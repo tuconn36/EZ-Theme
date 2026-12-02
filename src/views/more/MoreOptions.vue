@@ -33,7 +33,31 @@
       <!-- 功能导航卡片组 -->
 
       <div class="stats-grid">
-        
+
+        <div v-if="shouldShowProfileCard" class="stats-card" @click="$router.push('/profile')">
+
+          <div class="stats-icon">
+
+            <IconUser :size="32" />
+
+          </div>
+
+          <div class="stats-info">
+
+            <div class="stats-value">{{ $t('profile.title') }}</div>
+
+            <div class="stats-label">{{ $t('more.manageProfile') }}</div>
+
+          </div>
+
+          <div class="chevron-icon">
+
+            <IconChevronRight :size="20" />
+
+          </div>
+
+        </div>
+
         <div v-if="shouldShowInviteCard" class="stats-card" @click="$router.push('/invite')">
 
           <div class="stats-icon">
@@ -215,34 +239,6 @@
           </div>
 
         </div>
-
-        
-
-        <div v-if="shouldShowProfileCard" class="stats-card" @click="$router.push('/profile')">
-
-          <div class="stats-icon">
-
-            <IconUser :size="32" />
-
-          </div>
-
-          <div class="stats-info">
-
-            <div class="stats-value">{{ $t('profile.title') }}</div>
-
-            <div class="stats-label">{{ $t('more.manageProfile') }}</div>
-
-          </div>
-
-          <div class="chevron-icon">
-
-            <IconChevronRight :size="20" />
-
-          </div>
-
-        </div>
-
-        
 
         <!-- 自定义卡片 -->
 
@@ -603,9 +599,9 @@ onUnmounted(() => {
 
   .stats-grid {
 
-    display: grid;
+    display: flex;
 
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    flex-wrap: wrap;
 
     gap: 20px;
 
@@ -613,23 +609,13 @@ onUnmounted(() => {
 
     
 
-    @media (min-width: 768px) {
-
-      grid-template-columns: repeat(2, 1fr);
-
-    }
-
-    
-
-    @media (min-width: 992px) {
-
-      grid-template-columns: repeat(3, 1fr);
-
-    }
-
-    
-
     .stats-card {
+
+      flex: 1 1 calc(33.333% - 14px);
+
+      min-width: 240px;
+
+      box-sizing: border-box;
 
       background-color: var(--card-bg-color);
 
@@ -765,7 +751,13 @@ onUnmounted(() => {
 
     .stats-grid {
 
-      grid-template-columns: 1fr;
+      .stats-card {
+
+        flex: 1 1 100%;
+
+        min-width: 0;
+
+      }
 
     }
 

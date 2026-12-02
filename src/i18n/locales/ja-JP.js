@@ -737,9 +737,9 @@ export default {
       created: '招待コード生成成功。友達と共有してください'
     },
     share: {
-      wechat: 'WeChat',
-      qq: 'QQ',
-      twitter: 'Twitter',
+      facebook: 'Facebook',
+      tiktok: 'TikTok',
+      zalo: 'Zalo',
       telegram: 'Telegram',
       noLinkAvailable: '利用可能な招待リンクなし',
       scanTitle: 'WeChatでスキャンして共有',

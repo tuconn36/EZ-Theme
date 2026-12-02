@@ -742,9 +742,9 @@ export default {
             created: 'Invite code generated successfully, share with friends'
         },
         share: {
-            wechat: 'WeChat',
-            qq: 'QQ',
-            twitter: 'Twitter',
+            facebook: 'Facebook',
+            tiktok: 'TikTok',
+            zalo: 'Zalo',
             telegram: 'Telegram',
             noLinkAvailable: 'No invite link available',
             scanTitle: 'Use WeChat to scan and share',

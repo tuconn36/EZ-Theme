@@ -421,14 +421,17 @@
             </div>
             
             <div class="share-buttons mt-3">
-              <button class="btn-outline wechat-btn" @click="shareToWechat">
-                <IconBrandWechat class="btn-icon" /> {{ $t('invite.share.wechat') }}
+              <button class="btn-outline facebook-btn" @click="shareToFacebook">
+                <IconBrandFacebook class="btn-icon" /> {{ $t('invite.share.facebook') }}
               </button>
-              <button class="btn-outline qq-btn" @click="shareToQQ">
-                <IconBrandQq class="btn-icon" /> {{ $t('invite.share.qq') }}
+              <button class="btn-outline tiktok-btn" @click="shareToTiktok">
+                <IconBrandTiktok class="btn-icon" /> {{ $t('invite.share.tiktok') }}
               </button>
-              <button class="btn-outline twitter-btn" @click="shareToTwitter">
-                <IconBrandTwitter class="btn-icon" /> {{ $t('invite.share.twitter') }}
+              <button class="btn-outline zalo-btn" @click="shareToZalo">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M17.2 3H6.8C4.7 3 3 4.7 3 6.8v7.6C3 16.5 4.7 18.2 6.8 18.2h1.9L12 21.4l3.3-3.2h1.9c2.1 0 3.8-1.7 3.8-3.8V6.8C21 4.7 19.3 3 17.2 3zm-1.1 11.1H7.9v-1.5l5.1-5.3H8.1V6.9h7.8v1.5l-5.1 5.3h5.3v1.4z"/>
+                </svg>
+                {{ $t('invite.share.zalo') }}
               </button>
               <button class="btn-outline telegram-btn" @click="shareToTelegram">
                 <IconBrandTelegram class="btn-icon" /> {{ $t('invite.share.telegram') }}
@@ -608,8 +611,8 @@ import {
   IconWallet,
   IconChartBar,
   IconCopy,
-  IconBrandWechat,
-  IconBrandTwitter,
+  IconBrandFacebook,
+  IconBrandTiktok,
   IconBrandTelegram,
   IconShare,
   IconUserPlus,
@@ -617,7 +620,6 @@ import {
   IconCash,
   IconRefresh,
   IconPlus,
-  IconBrandQq,
   IconLink,
   IconX,
   IconChevronLeft,
@@ -636,8 +638,8 @@ export default {
     IconWallet,
     IconChartBar,
     IconCopy,
-    IconBrandWechat,
-    IconBrandTwitter,
+    IconBrandFacebook,
+    IconBrandTiktok,
     IconBrandTelegram,
     IconShare,
     IconUserPlus,
@@ -645,7 +647,6 @@ export default {
     IconCash,
     IconRefresh,
     IconPlus,
-    IconBrandQq,
     IconLink,
     IconX,
     IconChevronLeft,
@@ -841,57 +842,36 @@ export default {
       pendingAction.value = null;
     };
     
-    const shareToWechat = () => {
+    const shareToFacebook = () => {
       if (!inviteLink.value) {
         showToast(t('invite.share.noLinkAvailable'), 'error');
         return;
       }
-      
-      const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(inviteLink.value)}`;
-      
-      const win = window.open('', '_blank', 'width=600,height=400');
-      win.document.write(`
-        <html>
-          <head>
-            <title>${t('invite.share.scanTitle')}</title>
-            <style>
-              body { font-family: Arial, sans-serif; text-align: center; padding: 20px; }
-              img { max-width: 100%; height: auto; margin-bottom: 20px; }
-              h2 { color: #333; }
-              p { color: #666; }
-            </style>
-          </head>
-          <body>
-            <h2>${t('invite.share.scanQRCode')}</h2>
-            <img src="${qrCodeUrl}" alt="${t('invite.share.inviteQRCode')}" />
-            <p>${t('invite.share.orCopyLink')}: ${inviteLink.value}</p>
-          </body>
-        </html>
-      `);
+      window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(inviteLink.value)}`, '_blank');
     };
-    
-    const shareToTwitter = () => {
+
+    const shareToTiktok = () => {
       if (!inviteLink.value) {
         showToast(t('invite.share.noLinkAvailable'), 'error');
         return;
       }
-      window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(t('invite.share.shareDescription'))}&url=${encodeURIComponent(inviteLink.value)}`, '_blank');
+      copyInviteLink();
     };
-    
+
+    const shareToZalo = () => {
+      if (!inviteLink.value) {
+        showToast(t('invite.share.noLinkAvailable'), 'error');
+        return;
+      }
+      window.open(`https://zalo.me/share?u=${encodeURIComponent(inviteLink.value)}`, '_blank');
+    };
+
     const shareToTelegram = () => {
       if (!inviteLink.value) {
         showToast(t('invite.share.noLinkAvailable'), 'error');
         return;
       }
       window.open(`https://t.me/share/url?url=${encodeURIComponent(inviteLink.value)}&text=${encodeURIComponent(t('invite.share.shareDescription'))}`, '_blank');
-    };
-    
-    const shareToQQ = () => {
-      if (!inviteLink.value) {
-        showToast(t('invite.share.noLinkAvailable'), 'error');
-        return;
-      }
-      window.open(`https://connect.qq.com/widget/shareqq/index.html?url=${encodeURIComponent(inviteLink.value)}&title=${encodeURIComponent(t('invite.share.shareTitle'))}&desc=${encodeURIComponent(t('invite.share.shareDescription'))}`, '_blank');
     };
     
     const refreshRecords = () => {
@@ -1313,10 +1293,10 @@ export default {
       currencySymbol,
       copyInviteLink,
       createInviteCode,
-      shareToWechat,
-      shareToTwitter,
+      shareToFacebook,
+      shareToTiktok,
+      shareToZalo,
       shareToTelegram,
-      shareToQQ,
       refreshRecords,
       formatDate,
       getStatusClass,
@@ -1830,22 +1810,22 @@ export default {
       }
     }
     
-    .wechat-btn:hover {
-      border-color: #07c160;
-      color: #07c160;
-      background-color: rgba(7, 193, 96, 0.05);
+    .facebook-btn:hover {
+      border-color: #1877f2;
+      color: #1877f2;
+      background-color: rgba(24, 119, 242, 0.05);
     }
-    
-    .qq-btn:hover {
-      border-color: #12b7f5;
-      color: #12b7f5;
-      background-color: rgba(18, 183, 245, 0.05);
+
+    .tiktok-btn:hover {
+      border-color: #fe2c55;
+      color: #fe2c55;
+      background-color: rgba(254, 44, 85, 0.05);
     }
-    
-    .twitter-btn:hover {
-      border-color: #1da1f2;
-      color: #1da1f2;
-      background-color: rgba(29, 161, 242, 0.05);
+
+    .zalo-btn:hover {
+      border-color: #0068ff;
+      color: #0068ff;
+      background-color: rgba(0, 104, 255, 0.05);
     }
     
     .telegram-btn:hover {
